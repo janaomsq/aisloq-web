@@ -16,7 +16,7 @@
   --texto-mid:#6B7A8D;--blanco:#ffffff;--radio:10px;--radio-lg:16px;
 }
 html{scroll-behavior:auto}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ciruela)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -77,9 +77,10 @@ footer{background:var(--ciruela);padding:40px 24px}
 .hero-visual{animation:fadeUp .7s ease .15s both}
 
 @media(max-width:900px){
-  .hero-inner,.two-col,.contacto-grid,.prof-grid{grid-template-columns:1fr!important;gap:40px}
+  .hero-inner,.two-col,.contacto-grid,.prof-grid,.conn-grid{grid-template-columns:1fr!important;gap:40px}
   .hero-visual{order:-1}
-  .pain-grid,.steps,.feat-grid,.quien-grid,.compat-grid{grid-template-columns:1fr!important}
+  .pain-grid,.steps,.feat-grid,.quien-grid,.compat-grid,.compat-summary,.form-row,.hero-mini-grid{grid-template-columns:1fr!important}
+  .conn-chips,.compat-icons{grid-template-columns:repeat(2,1fr)!important}
   .feat-wide{grid-column:span 1!important}
   .nav-burger{display:flex}
   .nav-links{
@@ -91,13 +92,15 @@ footer{background:var(--ciruela);padding:40px 24px}
   .nav-links.is-open{max-height:480px}
   .nav-links a{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.08);white-space:normal}
   .nav-links a.btn-nav{margin:14px 24px;text-align:center;border-bottom:none}
+  .footer-inner{flex-direction:column;text-align:center;gap:20px}
+  .footer-links{justify-content:center;flex-wrap:wrap}
 }
 @media(max-width:600px){section{padding:64px 20px}.hero{padding:90px 20px 60px}}
 
 /* Selector de perfil */
-#perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px}
+#perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
 #perfil-selector.hidden{display:none}
-.selector-inner{max-width:640px;width:100%;text-align:center}
+.selector-inner{max-width:640px;width:100%;text-align:center;margin:auto}
 .selector-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .selector-card{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px 24px;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
 .selector-card:hover{background:rgba(255,255,255,0.14);border-color:var(--arena);transform:translateY(-2px)}
@@ -105,13 +108,17 @@ footer{background:var(--ciruela);padding:40px 24px}
 .selector-card-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
 .selector-card-sub{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
 @media(max-width:520px){.selector-cards{grid-template-columns:1fr}}
+@media(max-width:600px){
+  #perfil-selector{padding-top:76px;align-items:flex-start}
+  #perfil-selector .selector-inner{margin-top:0}
+}
 </style>
 </head>
 <body>
 
 <!-- SELECTOR DE PERFIL -->
 <div id="perfil-selector">
-  <a href="https://app.aisloq.com/login" style="position:absolute;top:24px;right:24px;background:var(--arena);color:var(--ciruela);font-size:14px;font-weight:600;text-decoration:none;padding:9px 20px;border-radius:12px;transition:opacity .2s" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Iniciar sesión</a>
+  <a href="https://app.aisloq.com/login" style="position:fixed;top:24px;right:24px;z-index:201;background:var(--arena);color:var(--ciruela);font-size:14px;font-weight:600;text-decoration:none;padding:9px 20px;border-radius:12px;transition:opacity .2s" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Iniciar sesión</a>
   <div class="selector-inner">
     <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(212,149,106,0.15);border:1px solid rgba(212,149,106,0.4);color:var(--arena);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:24px">
       <span style="width:6px;height:6px;background:var(--arena);border-radius:50%;display:inline-block"></span>
@@ -226,7 +233,7 @@ footer{background:var(--ciruela);padding:40px 24px}
             </div>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="hero-mini-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div style="background:#4A1942;border-radius:14px;padding:20px">
             <div style="font-size:13px;font-weight:600;color:#D4956A;margin-bottom:6px">Sin Excel. Sin WhatsApp.</div>
             <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5">Todo el cuadrante y las coberturas en un solo sitio.</div>
@@ -416,12 +423,12 @@ footer{background:var(--ciruela);padding:40px 24px}
 
       <!-- Resumen: para quién + compatibilidad, fusionados aquí -->
       <div style="background:var(--ciruela);border-radius:var(--radio-lg);padding:32px" id="compatibilidad">
-        <div style="display:grid;grid-template-columns:1.1fr 1.4fr;gap:36px;align-items:center">
+        <div class="compat-summary" style="display:grid;grid-template-columns:1.1fr 1.4fr;gap:36px;align-items:center">
           <div>
             <div style="font-size:17px;font-weight:600;color:#fff;margin-bottom:8px">Diseñado para cualquier centro sanitario</div>
             <div style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.65">Clínicas y hospitales con múltiples unidades, centros de día y residencias con cobertura 24h, o grupos multi-centro que necesitan visibilidad global de su plantilla.</div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+          <div class="compat-icons" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
             <div style="text-align:center">
               <div style="width:36px;height:36px;margin:0 auto 10px;background:rgba(255,255,255,0.1);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--arena)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 12h6M9 16h6"/></svg></div>
               <div style="font-size:12px;font-weight:600;color:#fff;margin-bottom:3px">Tu convenio</div>
@@ -464,8 +471,8 @@ footer{background:var(--ciruela);padding:40px 24px}
     </div>
     <h2 class="title title-w">Cuando la plantilla no llega, la red entra</h2>
     <p class="sub sub-w" style="margin-bottom:48px">Si un hueco no se cubre internamente, se abre a una red verificada de profesionales externos. El primero en apuntarse que cumpla los criterios la cubre — sin llamadas, sin gestión manual.</p>
-    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="conn-grid" style="display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center">
+      <div class="conn-chips" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radio-lg);padding:20px">
           <div style="width:38px;height:38px;background:rgba(212,149,106,0.18);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--arena);margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M9 15l6-6"/><path d="M13 5.5l1.5-1.5a3.5 3.5 0 0 1 5 5L18 10.5"/><path d="M11 18.5L9.5 20a3.5 3.5 0 0 1-5-5L6 13.5"/></svg></div>
           <div style="font-size:14px;font-weight:600;color:#fff">Profesionales verificados</div>
@@ -612,12 +619,12 @@ footer{background:var(--ciruela);padding:40px 24px}
         <h2 class="title" style="color:#fff">Solicita una reunión</h2>
         <p class="sub" style="margin-bottom:32px;color:rgba(255,255,255,0.65)">Déjanos tus datos y nos ponemos en contacto para conocer tu centro y explicarte cómo AisloQ puede ayudarte.</p>
         <form id="contact-form">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
             <div class="form-group"><label for="nombre" style="color:#ffffff">Nombre</label><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff"></div>
             <div class="form-group"><label for="cargo" style="color:#ffffff">Cargo</label><input type="text" id="cargo" name="cargo" placeholder="Supervisora, Dirección..." style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff"></div>
           </div>
           <div class="form-group"><label for="centro" style="color:#ffffff">Centro / Hospital</label><input type="text" id="centro" name="centro" placeholder="Nombre del centro" required style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
             <div class="form-group"><label for="email" style="color:#ffffff">Email</label><input type="email" id="email" name="email" placeholder="tu@centro.es" required style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff"></div>
             <div class="form-group"><label for="telefono" style="color:#ffffff">Teléfono</label><input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff"></div>
           </div>
