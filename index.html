@@ -3,6 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+function cargarGtag() {
+  if (document.getElementById('gtag-js')) return;
+  gtag('js', new Date());
+  gtag('config', 'G-2JN89N5VBF');
+  var s = document.createElement('script');
+  s.id = 'gtag-js';
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2JN89N5VBF';
+  document.head.appendChild(s);
+}
+try {
+  if (localStorage.getItem('aisloq-cookies') === 'granted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    cargarGtag();
+  }
+} catch (e) {}
+</script>
 <title>AisloQ — Cuadrantes automáticos con tu convenio integrado</title>
 <meta name="description" content="AisloQ automatiza los cuadrantes de turnos en centros sanitarios respetando el convenio colectivo.">
 <link rel="canonical" href="https://aisloq.com/">
@@ -649,9 +675,11 @@ footer{background:var(--ciruela);padding:40px 24px}
       <span class="footer-logo-name">Aislo<em>Q</em></span>
     </div>
     <div class="footer-links">
+      <a href="https://app.aisloq.com/aviso-legal">Aviso legal</a>
       <a href="https://app.aisloq.com/privacidad">Privacidad</a>
       <a href="https://app.aisloq.com/terminos">Términos</a>
       <a href="https://app.aisloq.com/cookies">Cookies</a>
+      <a href="#" class="cookie-configurar">Configurar cookies</a>
       <a href="mailto:hola@aisloq.com">hola@aisloq.com</a>
     </div>
     <div class="footer-copy">© 2026 AisloQ. Todos los derechos reservados.</div>
@@ -765,9 +793,11 @@ footer{background:var(--ciruela);padding:40px 24px}
         <span class="footer-logo-name">Aislo<em>Q</em></span>
       </div>
       <div class="footer-links">
+        <a href="https://app.aisloq.com/aviso-legal">Aviso legal</a>
         <a href="https://app.aisloq.com/privacidad">Privacidad</a>
         <a href="https://app.aisloq.com/terminos">Términos</a>
         <a href="https://app.aisloq.com/cookies">Cookies</a>
+        <a href="#" class="cookie-configurar">Configurar cookies</a>
         <a href="mailto:hola@aisloq.com">hola@aisloq.com</a>
       </div>
       <div class="footer-copy">© 2026 AisloQ. Todos los derechos reservados.</div>
@@ -775,6 +805,69 @@ footer{background:var(--ciruela);padding:40px 24px}
   </footer>
 </div>
 <!-- ============ FIN PÁGINA PROFESIONAL ============ -->
+
+<div id="cookie-banner" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:300;background:#F5F0EB;border-top:1px solid rgba(74,25,66,0.12);padding:16px 24px">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <p style="font-size:14px;color:#1F1F1F;line-height:1.5;margin:0">AisloQ usa cookies analíticas de Google Analytics (Google Ireland Ltd.) para medir de forma estadística las visitas a esta web. Solo se instalan si las aceptas. Puedes cambiar tu elección cuando quieras en "Configurar cookies". Más información en la <a href="https://app.aisloq.com/cookies" style="color:#4A1942;font-weight:600">Política de cookies</a>.</p>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button type="button" id="cookie-rechazar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Rechazar</button>
+      <button type="button" id="cookie-aceptar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var clave = 'aisloq-cookies';
+  var banner = document.getElementById('cookie-banner');
+  function eleccion() {
+    try { return localStorage.getItem(clave); } catch (e) { return null; }
+  }
+  function guardar(valor) {
+    try { localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function borrarCookiesGa() {
+    var caducada = '=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; path=/';
+    document.cookie.split(';').forEach(function (parte) {
+      var nombre = parte.split('=')[0].trim();
+      if (nombre !== '_ga' && nombre.indexOf('_ga_') !== 0) return;
+      document.cookie = nombre + caducada;
+      document.cookie = nombre + caducada + '; domain=' + location.hostname;
+      document.cookie = nombre + caducada + '; domain=.aisloq.com';
+    });
+  }
+  function denegar() {
+    gtag('consent', 'update', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    borrarCookiesGa();
+  }
+  function mostrar() { banner.hidden = false; }
+  function ocultar() { banner.hidden = true; }
+  document.getElementById('cookie-aceptar').addEventListener('click', function () {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    guardar('granted');
+    cargarGtag();
+    ocultar();
+  });
+  document.getElementById('cookie-rechazar').addEventListener('click', function () {
+    denegar();
+    guardar('denied');
+    ocultar();
+  });
+  document.querySelectorAll('.cookie-configurar').forEach(function (enlace) {
+    enlace.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(clave); } catch (err) {}
+      denegar();
+      mostrar();
+    });
+  });
+  if (eleccion() !== 'granted' && eleccion() !== 'denied') mostrar();
+})();
+</script>
 
 <script>
 // Menú móvil
