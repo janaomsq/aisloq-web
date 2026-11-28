@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+function cargarGtag() {
+  if (document.getElementById('gtag-js')) return;
+  gtag('js', new Date());
+  gtag('config', 'G-2JN89N5VBF');
+  var s = document.createElement('script');
+  s.id = 'gtag-js';
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2JN89N5VBF';
+  document.head.appendChild(s);
+}
+try {
+  if (localStorage.getItem('aisloq-cookies') === 'granted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    cargarGtag();
+  }
+} catch (e) {}
+</script>
+<title>Programa de cuadrantes de enfermería con convenio | AisloQ</title>
+<meta name="description" content="Haz el cuadrante de turnos de enfermería en minutos, con tu convenio integrado y sin Excel ni WhatsApp. Piloto gratuito de 3 meses para los primeros centros.">
+<link rel="canonical" href="https://aisloq.com/programa-cuadrantes-enfermeria">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ciruela:#4A1942;--ciruela-mid:#7A3070;--arena:#D4956A;
+  --arena-suave:#F5EDE4;--fondo:#F5F0EB;--texto:#1F1F1F;
+  --texto-mid:#6B7A8D;--blanco:#ffffff;--radio:10px;--radio-lg:16px;
+}
+html{scroll-behavior:auto}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ciruela)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:30px;height:30px;border-radius:7px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0}
+.nav-logo-icon span{border-radius:3px}
+.nav-logo-name{font-size:17px;font-weight:600;color:#fff}
+.nav-logo-name em{color:var(--arena);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:16px}
+.nav-links a{font-size:13px;color:rgba(255,255,255,0.7);text-decoration:none;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .2s}
+.nav-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.is-open span:nth-child(2){opacity:0}
+.nav-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.btn-nav{background:var(--arena);color:var(--ciruela);padding:8px 16px;border-radius:var(--radio);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* Sections */
+section{padding:96px 24px;scroll-margin-top:80px}
+.inner{max-width:1100px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;color:var(--arena);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.title{font-size:clamp(28px,3vw,40px);font-weight:600;color:var(--ciruela);line-height:1.2;margin-bottom:16px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--texto-mid);max-width:560px;line-height:1.7}
+.title-w{color:#fff}.sub-w{color:rgba(255,255,255,0.65)}.tag-a{color:var(--arena)}
+
+/* Buttons */
+.btn-p{background:var(--ciruela);color:#fff;padding:14px 28px;border-radius:var(--radio);font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-p:hover{background:var(--ciruela-mid);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--ciruela);padding:14px 28px;border-radius:var(--radio);font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--ciruela);transition:all .2s;display:inline-block}
+.btn-s:hover{background:var(--arena-suave)}
+
+/* Form */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--ciruela);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid rgba(74,25,66,0.15);border-radius:var(--radio);font-family:inherit;font-size:14px;color:var(--texto);background:var(--blanco);transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--ciruela)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{width:100%;background:var(--ciruela);color:#fff;padding:14px;border:none;border-radius:var(--radio);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+.form-submit:hover{background:var(--ciruela-mid)}
+
+/* Footer */
+footer{background:var(--ciruela);padding:40px 24px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-icon{width:30px;height:30px;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0}
+.footer-logo-icon span{border-radius:2px}
+.footer-logo-name{font-size:15px;font-weight:600;color:#fff}
+.footer-logo-name em{color:var(--arena);font-style:normal}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-left:24px}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.4)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero .h1{animation:fadeUp .6s ease .1s both}
+.hero-sub{animation:fadeUp .6s ease .2s both}
+.hero-btns{animation:fadeUp .6s ease .3s both}
+.hero-visual{animation:fadeUp .7s ease .15s both}
+
+@media(max-width:900px){
+  .hero-inner,.two-col,.contacto-grid,.prof-grid,.conn-grid{grid-template-columns:1fr!important;gap:40px}
+  .hero-visual{order:-1}
+  .pain-grid,.steps,.feat-grid,.quien-grid,.compat-grid,.compat-summary,.form-row,.hero-mini-grid{grid-template-columns:1fr!important}
+  .conn-chips,.compat-icons{grid-template-columns:repeat(2,1fr)!important}
+  .feat-wide{grid-column:span 1!important}
+  .nav-burger{display:flex}
+  .nav-links{
+    display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;
+    align-items:stretch;gap:0;background:var(--ciruela);
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .nav-links.is-open{max-height:480px}
+  .nav-links a{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.08);white-space:normal}
+  .nav-links a.btn-nav{margin:14px 24px;text-align:center;border-bottom:none}
+  .footer-inner{flex-direction:column;text-align:center;gap:20px}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:600px){section{padding:64px 20px}.hero{padding:90px 20px 60px}}
+
+/* Selector de perfil */
+#perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+#perfil-selector.hidden{display:none}
+.selector-inner{max-width:640px;width:100%;text-align:center;margin:auto}
+.selector-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.selector-card{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px 24px;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.selector-card:hover{background:rgba(255,255,255,0.14);border-color:var(--arena);transform:translateY(-2px)}
+.selector-card-icon{font-size:36px;margin-bottom:16px;color:var(--arena)}
+.selector-card-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
+.selector-card-sub{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+@media(max-width:520px){.selector-cards{grid-template-columns:1fr}}
+@media(max-width:600px){
+  #perfil-selector{padding-top:76px;align-items:flex-start}
+  #perfil-selector .selector-inner{margin-top:0}
+}
+.page-copy p{font-size:16px;color:var(--texto-mid);line-height:1.7;margin:0 0 16px;max-width:740px}
+.page-copy ul,.page-copy ol{margin:0 0 16px 1.25em;max-width:740px;color:var(--texto-mid);font-size:16px;line-height:1.7}
+.page-copy li{margin-bottom:8px}
+.page-copy .title{max-width:760px}
+.faq-q{font-size:16px;font-weight:600;color:var(--ciruela);margin:22px 0 6px}
+.page-note{font-size:14px;color:var(--texto-mid);margin-top:14px;max-width:740px}
+.fuente{font-size:13px;color:var(--texto-mid);line-height:1.6;max-width:740px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">
+        <span style="background:#D4956A;border-radius:4px"></span><span style="background:#7A3070;border-radius:4px"></span>
+        <span style="background:#7A3070;border-radius:4px"></span><span style="background:#D4956A;opacity:.6;border-radius:4px"></span>
+      </div>
+      <span class="nav-logo-name">Aislo<em>Q</em></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/guardias-extra-enfermeria">Guardias extra</a>
+        <a href="/#contacto" class="btn-nav">Solicitar reunión</a>
+      </div>
+      <a href="https://app.aisloq.com/login" style="color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Iniciar sesión</a>
+      <button type="button" class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<section class="hero" style="display:flex;align-items:center;padding:120px 24px 72px;background:var(--fondo)">
+  <div class="inner page-copy">
+    <h1 style="font-size:clamp(36px,4vw,52px);font-weight:600;color:var(--ciruela);line-height:1.15;margin-bottom:20px;letter-spacing:-.02em;max-width:18em">Programa de cuadrantes de turnos para enfermería, con tu convenio ya integrado</h1>
+    <p class="hero-sub" style="font-size:17px;color:var(--texto-mid);line-height:1.7;margin-bottom:28px;max-width:640px">Hacer el cuadrante de enfermería cada mes no debería costar días de Excel, llamadas y mensajes. AisloQ genera el cuadrante mensual de tu unidad en minutos, con tu convenio colectivo ya integrado, y te avisa antes de que un turno se quede sin cubrir.</p>
+    <a href="/#contacto" style="display:inline-block;background:var(--ciruela);color:#fff;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">Solicitar reunión</a>
+    <p class="page-note">Piloto gratuito de 3 meses desde enero de 2027 · Plazas limitadas</p>
+    <p style="margin-top:18px"><a href="/guardias-extra-enfermeria" style="color:var(--ciruela);font-weight:600;text-decoration:underline">¿Eres profesional sanitario? Haz guardias extra con Connections</a></p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">El cuadrante de turnos, sin Excel ni WhatsApp</h2>
+    <p>Quien ha hecho un cuadrante de enfermería sabe lo que hay detrás: cuadrar mañanas, tardes y noches, respetar los descansos, repartir con justicia los fines de semana y los festivos, y rehacerlo todo cuando llega una baja de última hora. Casi siempre entre varios programas, una hoja de cálculo y el grupo de WhatsApp de la unidad.</p>
+    <p>AisloQ es un programa de cuadrantes pensado para la sanidad. Genera el cuadrante mensual en minutos respetando roles, contratos, rotaciones y preferencias, y comprueba el convenio en cada asignación. Tú revisas, ajustas lo que necesites y publicas.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px" id="problema">
+  <div class="inner page-copy">
+    <h2 class="title">El problema, en datos</h2>
+    <p>En 2026 encuestamos a 57 supervisoras y directivos y a 55 profesionales de enfermería y TCAE de centros públicos y privados:</p>
+    <ul>
+      <li>Las supervisoras dedican hasta 10 horas al mes a hacer y rehacer el cuadrante.</li>
+      <li>El 89 % busca quien cubra una baja por llamadas o WhatsApp.</li>
+      <li>El 66 % tiene bajas sin cubrir de forma recurrente.</li>
+      <li>El 45 % verifica el convenio a mano cada mes.</li>
+      <li>Entre el personal, el 96 % relaciona la inestabilidad de turnos con más bajas, y el 65 % se ha planteado cambiar de centro por los turnos.</li>
+    </ul>
+    <p class="fuente">Fuente: encuestas propias de AisloQ (2026) a 57 supervisoras y directivos y a 55 profesionales de enfermería y TCAE de centros públicos y privados.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Tu convenio, integrado y validado en tiempo real</h2>
+    <p>No tienes que configurar nada: introducimos tu convenio colectivo en AisloQ y tu equipo revisa y confirma los parámetros, para hacer un doble control. A partir de ahí, AisloQ aplica sus reglas en cada cuadrante:</p>
+    <ul>
+      <li>Descansos mínimos entre turnos.</li>
+      <li>Jornada máxima.</li>
+      <li>Guardias seguidas.</li>
+      <li>Festivos.</li>
+      <li>Horas extra.</li>
+    </ul>
+    <p>Si una asignación incumple alguna regla, el validador te avisa en el momento, antes de publicar el cuadrante y no cuando ya ha llegado la queja.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Ves dónde falta gente, de un vistazo</h2>
+    <p>La vista de cobertura muestra por unidad, turno y rol dónde falta personal: en rojo lo que está bajo mínimos y en ámbar lo que no llega a la plantilla habitual. La inteligencia artificial, además, detecta con antelación los turnos con riesgo de quedar sin cubrir.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Bajas de última hora: tú decides cómo cubrirlas</h2>
+    <p>Cuando alguien cae de baja, AisloQ propone sustitutos según habilitación, continuidad, antigüedad y experiencia. La supervisora elige la opción: un sustituto del equipo, horas extra o la red AisloQ Connections, donde profesionales sanitarios externos verificados cubren turnos sueltos sin agencias y sin coste adicional para el centro.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Seguridad en unidades críticas</h2>
+    <p>AisloQ nunca asigna automáticamente a alguien sin la habilitación necesaria para una unidad. Si la supervisora hace una excepción manual, el programa la avisa y la deja registrada.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Vacaciones y ausencias con criterio justo y explicado</h2>
+    <p>Los profesionales piden vacaciones y ausencias desde su portal. La IA estudia cada solicitud y propone aceptarla o denegarla con su motivo, según criterios objetivos como el tipo de contrato y la antigüedad. Si se deniega, el profesional recibe la explicación. Menos conflictos y equipos más estables.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Preferencias del equipo, de verdad</h2>
+    <p>Cada profesional configura desde su portal sus turnos y ubicaciones preferidos. AisloQ los tiene en cuenta, junto con su experiencia y formación, al generar el cuadrante y al proponer quién cubre un hueco. Y con el botón de sugerencias, quien usa el programa ayuda a mejorarlo.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Control de horas orientativo</h2>
+    <p>AisloQ lleva una bolsa de horas anual de cada profesional, separa las horas extra y prepara un resumen mensual con los turnos de noche, festivo y domingo. Son datos orientativos para la supervisión: no sustituyen a vuestro programa de recursos humanos ni de nómina.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Un programa que aprende de tu centro</h2>
+    <p>AisloQ recalcula coberturas, ubicaciones y ausencias según lo que necesita el centro en cada momento, y estudia sus dinámicas para proponer cada vez mejores opciones.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Un portal y una app para cada profesional</h2>
+    <p>Cada persona del equipo consulta sus turnos, pide ausencias y acepta horas extra desde el navegador o la app para iOS y Android, y recibe notificaciones. Informática no tiene que instalar nada: AisloQ funciona desde el navegador.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Para qué centros es</h2>
+    <p>Para cualquier centro sanitario al que el volumen de personal le complique la planificación:</p>
+    <ul>
+      <li>Hospitales y clínicas con varias unidades.</li>
+      <li>Centros de atención primaria.</li>
+      <li>Residencias con cobertura 24 horas.</li>
+      <li>Centros de día.</li>
+      <li>Grupos con varios centros.</li>
+    </ul>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px" id="como-funciona">
+  <div class="inner page-copy">
+    <h2 class="title">Empieza en tres pasos</h2>
+    <ol>
+      <li>Validas tu convenio. Lo introducimos en AisloQ y vuestro equipo confirma los parámetros.</li>
+      <li>Importas tu equipo. Subes el archivo que ya exportáis de vuestro programa de recursos humanos, con las características del contrato de cada profesional. Las preferencias las añade después cada profesional desde su portal.</li>
+      <li>Generas y publicas. Con un clic tienes el cuadrante del mes; gestionas solicitudes y recibes avisos de huecos.</li>
+    </ol>
+    <p>Sin formación larga, sin consultores y sin migraciones complicadas. La implantación puede hacerse por fases: se empieza por las unidades que elijas y se extiende al resto del centro a tu ritmo.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Informes listos para dirección</h2>
+    <p>Con un clic tienes los informes mensuales de horas, absentismo, cobertura y cumplimiento del convenio. Los datos se alojan en Europa, conforme al RGPD.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Piloto gratuito para los primeros centros</h2>
+    <p>Abrimos un piloto gratuito de 3 meses, desde enero de 2027 y sin permanencia, limitado a los primeros 2–3 centros:</p>
+    <ul>
+      <li>Acceso completo a toda la plataforma.</li>
+      <li>Sin instalación: funciona desde el navegador y la app.</li>
+      <li>Configuración a nuestro cargo: preparamos con vosotros unidades, plantilla y convenio en una sesión de una hora.</li>
+      <li>Implantación por fases, empezando por las unidades que elijáis.</li>
+      <li>Soporte prioritario e informe de resultados al terminar.</li>
+    </ul>
+    <a href="/#contacto" style="display:inline-block;background:var(--ciruela);color:#fff;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">Quiero participar en el piloto</a>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Hecho por enfermeras</h2>
+    <p>AisloQ nació de nuestra experiencia como enfermeras en un hospital de tercer nivel de Barcelona. Vimos de primera mano el tiempo que las supervisoras dedican a cuadrar turnos entre programas, Excel y WhatsApp, los errores de convenio y el caos de las bajas de última hora. Conocemos el día a día de una unidad: por eso AisloQ no solo planifica, sino que resuelve los huecos con quien mejor encaja.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Preguntas frecuentes</h2>
+    <h3 class="faq-q">¿Qué es un programa de cuadrantes de turnos?</h3>
+    <p>Es una herramienta que organiza automáticamente quién trabaja en cada turno, respetando los descansos, la jornada y las condiciones de cada contrato. Sustituye al Excel y a la coordinación por mensajes.</p>
+    <h3 class="faq-q">¿Tenemos que configurar el convenio?</h3>
+    <p>No. Lo introducimos y vuestro equipo solo revisa y confirma los parámetros.</p>
+    <h3 class="faq-q">¿Tenemos que meter la plantilla a mano?</h3>
+    <p>No. Importáis el archivo que ya exportáis de vuestro programa de recursos humanos, con las características del contrato de cada profesional.</p>
+    <h3 class="faq-q">¿Hay que instalar algo en el centro?</h3>
+    <p>No. AisloQ funciona desde el navegador, y los profesionales tienen también la app para iOS y Android.</p>
+    <h3 class="faq-q">¿Qué pasa si nadie del equipo puede cubrir una baja?</h3>
+    <p>La supervisora puede recurrir a horas extra o abrir el turno a la red AisloQ Connections, donde lo cubre un profesional externo verificado, sin agencias y sin coste adicional para el centro.</p>
+    <h3 class="faq-q">¿Sustituye a nuestro programa de nómina?</h3>
+    <p>No. AisloQ da un control de horas orientativo para la supervisión, pero la nómina sigue en vuestro programa de recursos humanos.</p>
+    <h3 class="faq-q">¿Sirve para atención primaria?</h3>
+    <p>Sí. AisloQ está pensado para cualquier centro sanitario al que el volumen de personal le complique la planificación.</p>
+    <h3 class="faq-q">¿Dónde están los datos?</h3>
+    <p>Alojados en Europa, conforme al RGPD.</p>
+  </div>
+</section>
+<section style="background:var(--ciruela);padding:96px 24px">
+  <div class="inner">
+    <h2 class="title title-w">¿Quieres ver cómo quedaría el cuadrante de tu unidad?</h2>
+    <a href="/#contacto" style="display:inline-block;background:var(--arena);color:var(--ciruela);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">Solicitar reunión</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">
+        <span style="background:#D4956A;border-radius:3px"></span><span style="background:#7A3070;opacity:.7;border-radius:3px"></span>
+        <span style="background:#7A3070;opacity:.7;border-radius:3px"></span><span style="background:#D4956A;opacity:.6;border-radius:3px"></span>
+      </div>
+      <span class="footer-logo-name">Aislo<em>Q</em></span>
+    </div>
+    <div class="footer-links">
+      <a href="https://app.aisloq.com/aviso-legal">Aviso legal</a>
+      <a href="https://app.aisloq.com/privacidad">Privacidad</a>
+      <a href="https://app.aisloq.com/terminos">Términos</a>
+      <a href="https://app.aisloq.com/cookies">Cookies</a>
+      <a href="#" class="cookie-configurar">Configurar cookies</a>
+      <a href="mailto:hola@aisloq.com">hola@aisloq.com</a>
+    </div>
+    <div class="footer-copy">© 2026 AisloQ. Todos los derechos reservados.</div>
+  </div>
+</footer>
+<div id="cookie-banner" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:300;background:#F5F0EB;border-top:1px solid rgba(74,25,66,0.12);padding:16px 24px">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <p style="font-size:14px;color:#1F1F1F;line-height:1.5;margin:0">AisloQ usa cookies analíticas de Google Analytics (Google Ireland Ltd.) para medir de forma estadística las visitas a esta web. Solo se instalan si las aceptas. Puedes cambiar tu elección cuando quieras en "Configurar cookies". Más información en la <a href="https://app.aisloq.com/cookies" style="color:#4A1942;font-weight:600">Política de cookies</a>.</p>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button type="button" id="cookie-rechazar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Rechazar</button>
+      <button type="button" id="cookie-aceptar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var clave = 'aisloq-cookies';
+  var banner = document.getElementById('cookie-banner');
+  function eleccion() {
+    try { return localStorage.getItem(clave); } catch (e) { return null; }
+  }
+  function guardar(valor) {
+    try { localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function borrarCookiesGa() {
+    var caducada = '=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; path=/';
+    document.cookie.split(';').forEach(function (parte) {
+      var nombre = parte.split('=')[0].trim();
+      if (nombre !== '_ga' && nombre.indexOf('_ga_') !== 0) return;
+      document.cookie = nombre + caducada;
+      document.cookie = nombre + caducada + '; domain=' + location.hostname;
+      document.cookie = nombre + caducada + '; domain=.aisloq.com';
+    });
+  }
+  function denegar() {
+    gtag('consent', 'update', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    borrarCookiesGa();
+  }
+  function mostrar() { banner.hidden = false; }
+  function ocultar() { banner.hidden = true; }
+  document.getElementById('cookie-aceptar').addEventListener('click', function () {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    guardar('granted');
+    cargarGtag();
+    ocultar();
+  });
+  document.getElementById('cookie-rechazar').addEventListener('click', function () {
+    denegar();
+    guardar('denied');
+    ocultar();
+  });
+  document.querySelectorAll('.cookie-configurar').forEach(function (enlace) {
+    enlace.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(clave); } catch (err) {}
+      denegar();
+      mostrar();
+    });
+  });
+  if (eleccion() !== 'granted' && eleccion() !== 'denied') mostrar();
+})();
+</script>
+<script>
+// Menú móvil
+(function () {
+  var burger = document.getElementById('nav-burger');
+  var links = document.getElementById('nav-links');
+  if (!burger || !links) return;
+  function closeMenu() {
+    links.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  burger.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeMenu();
+  });
+})();
+
+// Selector de perfil
+function elegirPerfil(perfil) {
+  document.getElementById('perfil-selector').classList.add('hidden');
+  sessionStorage.setItem('aisloq-perfil', perfil);
+  mostrarVista(perfil);
+}
+function mostrarVista(perfil) {
+  var centro = document.getElementById('pagina-centro');
+  var profesional = document.getElementById('pagina-profesional');
+  if (perfil === 'profesional') {
+    centro.style.display = 'none';
+    profesional.style.display = 'block';
+  } else {
+    centro.style.display = 'block';
+    profesional.style.display = 'none';
+  }
+  window.scrollTo(0, 0);
+}
+function volverAlSelector() {
+  document.getElementById('perfil-selector').classList.remove('hidden');
+}
+// Restaurar la vista elegida en esta sesión
+(function() {
+  var perfil = sessionStorage.getItem('aisloq-perfil');
+  if (perfil) {
+    document.getElementById('perfil-selector').classList.add('hidden');
+    mostrarVista(perfil);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+function cargarGtag() {
+  if (document.getElementById('gtag-js')) return;
+  gtag('js', new Date());
+  gtag('config', 'G-2JN89N5VBF');
+  var s = document.createElement('script');
+  s.id = 'gtag-js';
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2JN89N5VBF';
+  document.head.appendChild(s);
+}
+try {
+  if (localStorage.getItem('aisloq-cookies') === 'granted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    cargarGtag();
+  }
+} catch (e) {}
+</script>
+<title>Guardias extra de enfermería cuando tú quieras | AisloQ</title>
+<meta name="description" content="¿Eres enfermera, TCAE, celador u otro profesional sanitario? Apúntate gratis a AisloQ Connections y elige las guardias que te encajan, sin compromisos.">
+<link rel="canonical" href="https://aisloq.com/guardias-extra-enfermeria">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ciruela:#4A1942;--ciruela-mid:#7A3070;--arena:#D4956A;
+  --arena-suave:#F5EDE4;--fondo:#F5F0EB;--texto:#1F1F1F;
+  --texto-mid:#6B7A8D;--blanco:#ffffff;--radio:10px;--radio-lg:16px;
+}
+html{scroll-behavior:auto}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ciruela)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:30px;height:30px;border-radius:7px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0}
+.nav-logo-icon span{border-radius:3px}
+.nav-logo-name{font-size:17px;font-weight:600;color:#fff}
+.nav-logo-name em{color:var(--arena);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:16px}
+.nav-links a{font-size:13px;color:rgba(255,255,255,0.7);text-decoration:none;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .2s}
+.nav-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.is-open span:nth-child(2){opacity:0}
+.nav-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.btn-nav{background:var(--arena);color:var(--ciruela);padding:8px 16px;border-radius:var(--radio);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* Sections */
+section{padding:96px 24px;scroll-margin-top:80px}
+.inner{max-width:1100px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;color:var(--arena);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.title{font-size:clamp(28px,3vw,40px);font-weight:600;color:var(--ciruela);line-height:1.2;margin-bottom:16px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--texto-mid);max-width:560px;line-height:1.7}
+.title-w{color:#fff}.sub-w{color:rgba(255,255,255,0.65)}.tag-a{color:var(--arena)}
+
+/* Buttons */
+.btn-p{background:var(--ciruela);color:#fff;padding:14px 28px;border-radius:var(--radio);font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-p:hover{background:var(--ciruela-mid);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--ciruela);padding:14px 28px;border-radius:var(--radio);font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--ciruela);transition:all .2s;display:inline-block}
+.btn-s:hover{background:var(--arena-suave)}
+
+/* Form */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--ciruela);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid rgba(74,25,66,0.15);border-radius:var(--radio);font-family:inherit;font-size:14px;color:var(--texto);background:var(--blanco);transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--ciruela)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{width:100%;background:var(--ciruela);color:#fff;padding:14px;border:none;border-radius:var(--radio);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+.form-submit:hover{background:var(--ciruela-mid)}
+
+/* Footer */
+footer{background:var(--ciruela);padding:40px 24px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-icon{width:30px;height:30px;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0}
+.footer-logo-icon span{border-radius:2px}
+.footer-logo-name{font-size:15px;font-weight:600;color:#fff}
+.footer-logo-name em{color:var(--arena);font-style:normal}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-left:24px}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.4)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero .h1{animation:fadeUp .6s ease .1s both}
+.hero-sub{animation:fadeUp .6s ease .2s both}
+.hero-btns{animation:fadeUp .6s ease .3s both}
+.hero-visual{animation:fadeUp .7s ease .15s both}
+
+@media(max-width:900px){
+  .hero-inner,.two-col,.contacto-grid,.prof-grid,.conn-grid{grid-template-columns:1fr!important;gap:40px}
+  .hero-visual{order:-1}
+  .pain-grid,.steps,.feat-grid,.quien-grid,.compat-grid,.compat-summary,.form-row,.hero-mini-grid{grid-template-columns:1fr!important}
+  .conn-chips,.compat-icons{grid-template-columns:repeat(2,1fr)!important}
+  .feat-wide{grid-column:span 1!important}
+  .nav-burger{display:flex}
+  .nav-links{
+    display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;
+    align-items:stretch;gap:0;background:var(--ciruela);
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .nav-links.is-open{max-height:480px}
+  .nav-links a{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.08);white-space:normal}
+  .nav-links a.btn-nav{margin:14px 24px;text-align:center;border-bottom:none}
+  .footer-inner{flex-direction:column;text-align:center;gap:20px}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:600px){section{padding:64px 20px}.hero{padding:90px 20px 60px}}
+
+/* Selector de perfil */
+#perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+#perfil-selector.hidden{display:none}
+.selector-inner{max-width:640px;width:100%;text-align:center;margin:auto}
+.selector-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.selector-card{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px 24px;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.selector-card:hover{background:rgba(255,255,255,0.14);border-color:var(--arena);transform:translateY(-2px)}
+.selector-card-icon{font-size:36px;margin-bottom:16px;color:var(--arena)}
+.selector-card-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
+.selector-card-sub{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+@media(max-width:520px){.selector-cards{grid-template-columns:1fr}}
+@media(max-width:600px){
+  #perfil-selector{padding-top:76px;align-items:flex-start}
+  #perfil-selector .selector-inner{margin-top:0}
+}
+.page-copy p{font-size:16px;color:var(--texto-mid);line-height:1.7;margin:0 0 16px;max-width:740px}
+.page-copy ul,.page-copy ol{margin:0 0 16px 1.25em;max-width:740px;color:var(--texto-mid);font-size:16px;line-height:1.7}
+.page-copy li{margin-bottom:8px}
+.page-copy .title{max-width:760px}
+.faq-q{font-size:16px;font-weight:600;color:var(--ciruela);margin:22px 0 6px}
+.page-note{font-size:14px;color:var(--texto-mid);margin-top:14px;max-width:740px}
+.fuente{font-size:13px;color:var(--texto-mid);line-height:1.6;max-width:740px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">
+        <span style="background:#D4956A;border-radius:4px"></span><span style="background:#7A3070;border-radius:4px"></span>
+        <span style="background:#7A3070;border-radius:4px"></span><span style="background:#D4956A;opacity:.6;border-radius:4px"></span>
+      </div>
+      <span class="nav-logo-name">Aislo<em>Q</em></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/programa-cuadrantes-enfermeria">Para centros</a>
+        <a href="https://app.aisloq.com/connections/onboarding" class="btn-nav">Apúntate gratis</a>
+      </div>
+      <a href="https://app.aisloq.com/login" style="color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Iniciar sesión</a>
+      <button type="button" class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<section class="hero" style="display:flex;align-items:center;padding:120px 24px 72px;background:var(--fondo)">
+  <div class="inner page-copy">
+    <h1 style="font-size:clamp(36px,4vw,52px);font-weight:600;color:var(--ciruela);line-height:1.15;margin-bottom:20px;letter-spacing:-.02em;max-width:16em">Guardias extra de enfermería y personal sanitario, cuando tú quieras</h1>
+    <p class="hero-sub" style="font-size:17px;color:var(--texto-mid);line-height:1.7;margin-bottom:28px;max-width:640px">AisloQ Connections es la red en la que centros sanitarios publican guardias puntuales y profesionales verificados las cubren. Apuntarte es gratis: tú marcas cuándo estás disponible y eliges las guardias que te encajan, sin turnos obligatorios ni compromisos fijos.</p>
+    <a href="https://app.aisloq.com/connections/onboarding" style="display:inline-block;background:var(--ciruela);color:#fff;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">Apúntate gratis</a>
+    <div style="margin-top:22px">
+      <div style="font-size:12px;font-weight:600;color:var(--texto-mid);margin-bottom:8px">App Store · Google Play</div>
+      <div style="display:flex;gap:10px">
+            <a href="https://apps.apple.com/es/app/aisloq/id6808133596" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--ciruela);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;flex-shrink:0"><path d="M16.365 1.43c0 1.14-.437 2.07-1.31 2.79-.996.83-2.2 1.31-3.3 1.22-.02-1.09.5-2.15 1.3-2.86.83-.74 2.2-1.28 3.24-1.32.02.06.07.11.07.17zM20.5 17.34c-.58 1.34-1.28 2.63-2.32 3.79-.94 1.04-1.98 2.1-3.42 2.13-1.4.03-1.86-.83-3.46-.83-1.6 0-2.12.8-3.44.86-1.4.05-2.47-1.13-3.42-2.16C2.68 18.9 1.3 14.76 3 11.94c.86-1.42 2.4-2.31 4.06-2.34 1.36-.03 2.64.9 3.46.9.82 0 2.38-1.11 4.01-.95.68.03 2.6.28 3.83 2.06-.1.06-2.29 1.31-2.26 3.9.03 3.1 2.74 4.14 2.77 4.15-.02.07-.45 1.5-1.4 2.68z"/></svg>
+              App Store
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.aisloq.connections" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--ciruela);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;flex-shrink:0"><path d="M3.6 2.4c-.35.35-.5.83-.5 1.35v16.5c0 .52.15 1 .5 1.35l.1.08L13 12 3.7 2.32l-.1.08z"/><path d="M16.8 15.2l-3.2-3.2 3.2-3.2 3.83 2.2c1.1.63 1.1 1.66 0 2.29l-3.83 2.2z" opacity=".85"/><path d="M13.6 12L3.7 2.32c.3-.16.68-.15 1.06.07l8.84 5.06L13.6 12z" opacity=".7"/><path d="M13.6 12l4-4.55-8.84 5.06c-.38.22-.76.23-1.06.07L13.6 12z" opacity=".55"/></svg>
+              Google Play
+            </a>
+          </div>
+    </div>
+    <p style="margin-top:18px"><a href="/programa-cuadrantes-enfermeria" style="color:var(--ciruela);font-weight:600;text-decoration:underline">¿Gestionas un centro? Conoce AisloQ</a></p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Qué es AisloQ Connections</h2>
+    <p>Cuando a un centro se le queda un turno sin cubrir y su equipo no puede, publica la guardia en Connections. Los profesionales de la red con disponibilidad compatible la ven y pueden pedirla. Así los centros cubren sus huecos sin agencias, y tú decides cuándo y dónde trabajas más.</p>
+    <p>AisloQ lo hemos creado enfermeras que hemos trabajado en un hospital de tercer nivel de Barcelona. Sabemos lo que es que te llamen en tu día libre para cubrir una baja: con Connections, las guardias extra son cuando tú quieres.</p>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Para quién es</h2>
+    <p>Connections está abierto a cualquier profesional sanitario: enfermeras y enfermeros, técnicos en cuidados auxiliares de enfermería (TCAE), celadores y el resto de categorías. Las guardias que veas dependen de lo que necesiten los centros de la red en cada momento, así que puedes apuntarte ya y recibir las de tu categoría en cuanto se publiquen.</p>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px" id="como-funciona">
+  <div class="inner page-copy">
+    <h2 class="title">Cómo funciona</h2>
+    <ol>
+      <li>Crea tu perfil y verifícalo una sola vez. Subes tu documentación o colegiación.</li>
+      <li>Marca tu disponibilidad en el calendario. Solo recibes guardias compatibles con ella.</li>
+      <li>Mira las guardias que publican los centros de la red, con el precio que paga cada centro.</li>
+      <li>Pide la que quieras. La primera persona verificada que se apunta y cumple los requisitos se la queda. Después, el centro se pone en contacto contigo.</li>
+    </ol>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Por qué hacer guardias con Connections</h2>
+    <ul>
+      <li>Es gratis. Apuntarte y usar Connections no te cuesta nada.</li>
+      <li>Tú decides cuándo. Sin turnos obligatorios ni compromisos fijos.</li>
+      <li>Solo lo que te encaja. Recibes guardias según tu disponibilidad.</li>
+      <li>Te verificas una vez. No repites papeles en cada centro.</li>
+    </ul>
+  </div>
+</section>
+<section style="background:var(--blanco);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Llévalo en el móvil</h2>
+    <p>Connections está disponible como app en App Store y Google Play. También puedes apuntarte desde el navegador.</p>
+    <div style="display:flex;gap:10px">
+            <a href="https://apps.apple.com/es/app/aisloq/id6808133596" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--ciruela);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;flex-shrink:0"><path d="M16.365 1.43c0 1.14-.437 2.07-1.31 2.79-.996.83-2.2 1.31-3.3 1.22-.02-1.09.5-2.15 1.3-2.86.83-.74 2.2-1.28 3.24-1.32.02.06.07.11.07.17zM20.5 17.34c-.58 1.34-1.28 2.63-2.32 3.79-.94 1.04-1.98 2.1-3.42 2.13-1.4.03-1.86-.83-3.46-.83-1.6 0-2.12.8-3.44.86-1.4.05-2.47-1.13-3.42-2.16C2.68 18.9 1.3 14.76 3 11.94c.86-1.42 2.4-2.31 4.06-2.34 1.36-.03 2.64.9 3.46.9.82 0 2.38-1.11 4.01-.95.68.03 2.6.28 3.83 2.06-.1.06-2.29 1.31-2.26 3.9.03 3.1 2.74 4.14 2.77 4.15-.02.07-.45 1.5-1.4 2.68z"/></svg>
+              App Store
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.aisloq.connections" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--ciruela);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;flex-shrink:0"><path d="M3.6 2.4c-.35.35-.5.83-.5 1.35v16.5c0 .52.15 1 .5 1.35l.1.08L13 12 3.7 2.32l-.1.08z"/><path d="M16.8 15.2l-3.2-3.2 3.2-3.2 3.83 2.2c1.1.63 1.1 1.66 0 2.29l-3.83 2.2z" opacity=".85"/><path d="M13.6 12L3.7 2.32c.3-.16.68-.15 1.06.07l8.84 5.06L13.6 12z" opacity=".7"/><path d="M13.6 12l4-4.55-8.84 5.06c-.38.22-.76.23-1.06.07L13.6 12z" opacity=".55"/></svg>
+              Google Play
+            </a>
+          </div>
+  </div>
+</section>
+<section style="background:var(--fondo);padding:96px 24px">
+  <div class="inner page-copy">
+    <h2 class="title">Preguntas frecuentes</h2>
+    <h3 class="faq-q">¿Cuánto cuesta?</h3>
+    <p>Nada. Connections es gratis para el profesional.</p>
+    <h3 class="faq-q">¿Cuánto se cobra por guardia?</h3>
+    <p>Lo fija cada centro, y lo ves en la guardia antes de pedirla.</p>
+    <h3 class="faq-q">¿Puedo apuntarme si no soy enfermera ni TCAE?</h3>
+    <p>Sí. Connections está abierto a cualquier profesional sanitario. Recibirás guardias de tu categoría cuando los centros de la red las publiquen.</p>
+    <h3 class="faq-q">¿Tengo que comprometerme a un número mínimo de guardias?</h3>
+    <p>No. Haces las que quieras, cuando quieras.</p>
+    <h3 class="faq-q">¿Qué necesito para apuntarme?</h3>
+    <p>Crear tu perfil y verificar tu documentación o colegiación.</p>
+    <h3 class="faq-q">¿Cómo sé si me han dado la guardia?</h3>
+    <p>La guardia es para la primera persona verificada que la pide y cumple los requisitos. El centro se pone en contacto contigo.</p>
+  </div>
+</section>
+<section style="background:var(--ciruela);padding:96px 24px">
+  <div class="inner">
+    <h2 class="title title-w">Haz guardias extra cuando a ti te venga bien.</h2>
+    <a href="https://app.aisloq.com/connections/onboarding" style="display:inline-block;background:var(--arena);color:var(--ciruela);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">Apúntate gratis</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">
+        <span style="background:#D4956A;border-radius:3px"></span><span style="background:#7A3070;opacity:.7;border-radius:3px"></span>
+        <span style="background:#7A3070;opacity:.7;border-radius:3px"></span><span style="background:#D4956A;opacity:.6;border-radius:3px"></span>
+      </div>
+      <span class="footer-logo-name">Aislo<em>Q</em></span>
+    </div>
+    <div class="footer-links">
+      <a href="https://app.aisloq.com/aviso-legal">Aviso legal</a>
+      <a href="https://app.aisloq.com/privacidad">Privacidad</a>
+      <a href="https://app.aisloq.com/terminos">Términos</a>
+      <a href="https://app.aisloq.com/cookies">Cookies</a>
+      <a href="#" class="cookie-configurar">Configurar cookies</a>
+      <a href="mailto:hola@aisloq.com">hola@aisloq.com</a>
+    </div>
+    <div class="footer-copy">© 2026 AisloQ. Todos los derechos reservados.</div>
+  </div>
+</footer>
+<div id="cookie-banner" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:300;background:#F5F0EB;border-top:1px solid rgba(74,25,66,0.12);padding:16px 24px">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <p style="font-size:14px;color:#1F1F1F;line-height:1.5;margin:0">AisloQ usa cookies analíticas de Google Analytics (Google Ireland Ltd.) para medir de forma estadística las visitas a esta web. Solo se instalan si las aceptas. Puedes cambiar tu elección cuando quieras en "Configurar cookies". Más información en la <a href="https://app.aisloq.com/cookies" style="color:#4A1942;font-weight:600">Política de cookies</a>.</p>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button type="button" id="cookie-rechazar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Rechazar</button>
+      <button type="button" id="cookie-aceptar" style="background:#4A1942;color:#fff;border:1.5px solid #4A1942;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:132px;text-align:center">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var clave = 'aisloq-cookies';
+  var banner = document.getElementById('cookie-banner');
+  function eleccion() {
+    try { return localStorage.getItem(clave); } catch (e) { return null; }
+  }
+  function guardar(valor) {
+    try { localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function borrarCookiesGa() {
+    var caducada = '=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; path=/';
+    document.cookie.split(';').forEach(function (parte) {
+      var nombre = parte.split('=')[0].trim();
+      if (nombre !== '_ga' && nombre.indexOf('_ga_') !== 0) return;
+      document.cookie = nombre + caducada;
+      document.cookie = nombre + caducada + '; domain=' + location.hostname;
+      document.cookie = nombre + caducada + '; domain=.aisloq.com';
+    });
+  }
+  function denegar() {
+    gtag('consent', 'update', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    borrarCookiesGa();
+  }
+  function mostrar() { banner.hidden = false; }
+  function ocultar() { banner.hidden = true; }
+  document.getElementById('cookie-aceptar').addEventListener('click', function () {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    guardar('granted');
+    cargarGtag();
+    ocultar();
+  });
+  document.getElementById('cookie-rechazar').addEventListener('click', function () {
+    denegar();
+    guardar('denied');
+    ocultar();
+  });
+  document.querySelectorAll('.cookie-configurar').forEach(function (enlace) {
+    enlace.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(clave); } catch (err) {}
+      denegar();
+      mostrar();
+    });
+  });
+  if (eleccion() !== 'granted' && eleccion() !== 'denied') mostrar();
+})();
+</script>
+<script>
+// Menú móvil
+(function () {
+  var burger = document.getElementById('nav-burger');
+  var links = document.getElementById('nav-links');
+  if (!burger || !links) return;
+  function closeMenu() {
+    links.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  burger.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeMenu();
+  });
+})();
+
+// Selector de perfil
+function elegirPerfil(perfil) {
+  document.getElementById('perfil-selector').classList.add('hidden');
+  sessionStorage.setItem('aisloq-perfil', perfil);
+  mostrarVista(perfil);
+}
+function mostrarVista(perfil) {
+  var centro = document.getElementById('pagina-centro');
+  var profesional = document.getElementById('pagina-profesional');
+  if (perfil === 'profesional') {
+    centro.style.display = 'none';
+    profesional.style.display = 'block';
+  } else {
+    centro.style.display = 'block';
+    profesional.style.display = 'none';
+  }
+  window.scrollTo(0, 0);
+}
+function volverAlSelector() {
+  document.getElementById('perfil-selector').classList.remove('hidden');
+}
+// Restaurar la vista elegida en esta sesión
+(function() {
+  var perfil = sessionStorage.getItem('aisloq-perfil');
+  if (perfil) {
+    document.getElementById('perfil-selector').classList.add('hidden');
+    mostrarVista(perfil);
+  }
+})();
+</script>
+</body>
+</html>
