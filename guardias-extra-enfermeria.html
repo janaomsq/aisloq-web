@@ -98,11 +98,12 @@ footer{background:var(--ciruela);padding:40px 24px}
 .footer-links a:hover{color:#fff}
 .footer-copy{font-size:13px;color:rgba(255,255,255,0.4)}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.hero .h1{animation:fadeUp .6s ease .1s both}
-.hero-sub{animation:fadeUp .6s ease .2s both}
-.hero-btns{animation:fadeUp .6s ease .3s both}
-.hero-visual{animation:fadeUp .7s ease .15s both}
+@keyframes fadeUp{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero .h1{animation:fadeUp .3s ease-out both}
+.hero-sub{animation:fadeUp .3s ease-out .05s both}
+.hero-btns{animation:fadeUp .3s ease-out .1s both}
+.hero-visual{animation:fadeUp .3s ease-out .05s both}
+@media(prefers-reduced-motion:reduce){.hero .h1,.hero-sub,.hero-btns,.hero-visual{animation:none}}
 
 @media(max-width:900px){
   .hero-inner,.two-col,.contacto-grid,.prof-grid,.conn-grid{grid-template-columns:1fr!important;gap:40px}
