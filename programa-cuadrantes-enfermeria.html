@@ -148,6 +148,12 @@ footer{background:var(--ciruela);padding:40px 24px}
 .faq-q{font-size:16px;font-weight:600;color:var(--ciruela);margin:22px 0 6px}
 .page-note{font-size:14px;color:var(--texto-mid);margin-top:14px;max-width:740px}
 .fuente{font-size:13px;color:var(--texto-mid);line-height:1.6;max-width:740px}
+/* Capturas de la app */
+.captura{margin:32px 0 0}
+.captura img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(74,25,66,0.12);box-shadow:0 12px 32px rgba(74,25,66,0.10);background:#fff}
+.captura figcaption{font-size:14px;color:var(--texto-mid);line-height:1.6;margin-top:12px}
+.captura-vertical{max-width:480px}
+@media(max-width:900px){.captura-vertical{max-width:none}}
 </style>
 </head>
 <body>
@@ -187,6 +193,10 @@ footer{background:var(--ciruela);padding:40px 24px}
     <h2 class="title">El cuadrante de turnos, sin Excel ni WhatsApp</h2>
     <p>Quien ha hecho un cuadrante de enfermería sabe lo que hay detrás: cuadrar mañanas, tardes y noches, respetar los descansos, repartir con justicia los fines de semana y los festivos, y rehacerlo todo cuando llega una baja de última hora. Casi siempre entre varios programas, una hoja de cálculo y el grupo de WhatsApp de la unidad.</p>
     <p>AisloQ es un programa de cuadrantes pensado para la sanidad. Genera el cuadrante mensual en minutos respetando roles, contratos, rotaciones y preferencias, y comprueba el convenio en cada asignación. Tú revisas, ajustas lo que necesites y publicas.</p>
+    <figure class="captura">
+      <img src="/img/app/01-vista-persona.webp" width="1440" height="698" loading="lazy" decoding="async" alt="Vista Persona de AisloQ: cuadrante de diciembre de la UCI con los turnos de mañana, tarde, noche, libres y vacaciones de cada enfermera, y sus horas del mes frente a contrato">
+      <figcaption>Vista Persona: el cuadrante del mes de cada profesional, con sus horas frente a contrato.</figcaption>
+    </figure>
   </div>
 </section>
 <section style="background:var(--fondo);padding:96px 24px" id="problema">
@@ -215,6 +225,10 @@ footer{background:var(--ciruela);padding:40px 24px}
       <li>Horas extra.</li>
     </ul>
     <p>Si una asignación incumple alguna regla, el validador te avisa en el momento, antes de publicar el cuadrante y no cuando ya ha llegado la queja.</p>
+    <figure class="captura captura-vertical">
+      <img src="/img/app/03-alertas-convenio.webp" width="1072" height="1290" loading="lazy" decoding="async" alt="Panel de alertas de convenio y Estatuto de AisloQ: avisos de jornada anual máxima por profesional, cada uno con un botón para ir a la celda del cuadrante">
+      <figcaption>Cada alerta señala a la persona, la regla y la celda del cuadrante.</figcaption>
+    </figure>
   </div>
 </section>
 <section style="background:var(--fondo);padding:96px 24px">
@@ -227,6 +241,10 @@ footer{background:var(--ciruela);padding:40px 24px}
   <div class="inner page-copy">
     <h2 class="title">Bajas de última hora: tú decides cómo cubrirlas</h2>
     <p>Cuando alguien cae de baja, AisloQ propone sustitutos según habilitación, continuidad, antigüedad y experiencia. La supervisora elige la opción: un sustituto del equipo, horas extra o la red AisloQ Connections, donde profesionales sanitarios externos verificados cubren turnos sueltos sin agencias y sin coste adicional para el centro.</p>
+    <figure class="captura captura-vertical">
+      <img src="/img/app/04-sustitutos.webp" width="1208" height="1420" loading="lazy" decoding="async" alt="Panel «¿Quién puede cubrir este hueco?» de AisloQ: turno de tarde en Planta B con una candidata propuesta y el motivo, y las opciones de publicarlo como horas extra o en AisloQ Connections">
+      <figcaption>Para cada hueco, quién puede cubrirlo y por qué, con horas extra y la red externa como alternativas.</figcaption>
+    </figure>
   </div>
 </section>
 <section style="background:var(--fondo);padding:96px 24px">

@@ -146,6 +146,33 @@ footer{background:var(--ciruela);padding:40px 24px}
   .cifra-txt{font-size:12px;line-height:1.5}
 }
 
+/* Capturas de la app */
+.captura{margin:0}
+.captura img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(74,25,66,0.12);box-shadow:0 12px 32px rgba(74,25,66,0.10);background:#fff}
+.captura figcaption{font-size:14px;color:var(--texto-mid);line-height:1.6;margin-top:12px}
+.captura-osc img{border-color:rgba(255,255,255,0.15);box-shadow:0 16px 40px rgba(0,0,0,0.25)}
+.captura-osc figcaption{color:rgba(255,255,255,0.7)}
+.captura-vertical{max-width:520px;width:100%;justify-self:end}
+.feat-media{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.feat-media-movil{grid-template-columns:minmax(0,1fr) 280px}
+.captura-scroll{display:block;cursor:zoom-in}
+.desliza{display:none;font-size:13px;color:rgba(255,255,255,0.7);margin:0 0 8px}
+.movil{position:relative;width:260px;max-width:100%;margin:0 auto;padding:10px;background:#1F1F1F;border-radius:42px;box-shadow:0 16px 40px rgba(74,25,66,0.18)}
+.movil::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:12px;background:#1F1F1F;z-index:1}
+.movil-pantalla{border-radius:32px;overflow:hidden;aspect-ratio:9/19.5;background:var(--fondo)}
+.movil-pantalla img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.movil-pie{font-size:14px;color:var(--texto-mid);line-height:1.6;margin-top:12px;text-align:center}
+@media(max-width:900px){
+  .feat-media,.feat-media-movil{grid-template-columns:1fr;gap:24px}
+  .captura-vertical{max-width:none;justify-self:stretch}
+  .feat-media .captura{margin:0 -28px;width:auto}
+  .feat-media .captura img{border-radius:0;border-left:0;border-right:0;box-shadow:none}
+  .feat-media .captura figcaption{padding:0 28px}
+  .desliza{display:block}
+  .captura-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:12px;border:1px solid rgba(255,255,255,0.15)}
+  .captura-scroll img{width:900px;max-width:none;border:0;border-radius:0;box-shadow:none}
+}
+
 /* Selector de perfil */
 #perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
 #perfil-selector.hidden{display:none}
@@ -409,6 +436,24 @@ footer{background:var(--ciruela);padding:40px 24px}
   </div>
 </section>
 
+<!-- 3.5 CAPTURAS DE LA APP — ciruela -->
+<section style="background:var(--ciruela);padding:96px 24px" id="por-dentro">
+  <div class="inner">
+    <h2 class="title title-w">Así es AisloQ por dentro</h2>
+    <p class="sub sub-w" style="margin-bottom:48px">Capturas de la aplicación, con datos de demostración.</p>
+    <figure class="captura captura-osc" style="margin-bottom:48px">
+      <p class="desliza" aria-hidden="true">Desliza para ver el mes →</p>
+      <a class="captura-scroll" href="/img/app/01-vista-persona.webp" target="_blank" rel="noopener"><img src="/img/app/01-vista-persona.webp" width="1440" height="698" loading="lazy" decoding="async" alt="Vista Persona de AisloQ: cuadrante de diciembre de la UCI con los turnos de mañana, tarde, noche, libres y vacaciones de cada enfermera, y sus horas del mes frente a contrato"></a>
+      <figcaption>Vista Persona: el cuadrante de cada profesional del mes, de un vistazo, con sus horas frente a contrato.</figcaption>
+    </figure>
+    <figure class="captura captura-osc">
+      <p class="desliza" aria-hidden="true">Desliza para ver el mes →</p>
+      <a class="captura-scroll" href="/img/app/02-vista-cobertura.png" target="_blank" rel="noopener"><img src="/img/app/02-vista-cobertura.png" width="1440" height="809" loading="lazy" decoding="async" alt="Vista Cobertura de AisloQ: puestos de enfermería y TCAE de la UCI en mañana, tarde y noche para cada día de diciembre, con los huecos sin cubrir marcados en amarillo y rojo"></a>
+      <figcaption>Vista Cobertura: los huecos de cada turno, marcados al momento.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- 4. IA — blanco -->
 <section style="background:var(--blanco);padding:96px 24px" id="ia">
   <div class="inner">
@@ -476,21 +521,39 @@ footer{background:var(--ciruela);padding:40px 24px}
         <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
         <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Generación automática de cuadrantes</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Crea el cuadrante mensual en minutos, distribuyendo turnos de forma equitativa y respetando cada regla del convenio.</div></div>
       </div>
-      <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
-        <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M7 2h8l4 4v16H7z"/><path d="M15 2v4h4"/><path d="M9.5 12h5M9.5 16h5"/></svg></div>
-        <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Convenio colectivo integrado</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Descansos mínimos, jornada máxima, guardias seguidas, festivos — AisloQ aplica las reglas y te avisa antes de cualquier incumplimiento.</div></div>
+      <div class="feat-media" style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px">
+        <div style="display:flex;gap:20px;align-items:flex-start">
+          <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M7 2h8l4 4v16H7z"/><path d="M15 2v4h4"/><path d="M9.5 12h5M9.5 16h5"/></svg></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Convenio colectivo integrado</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Descansos mínimos, jornada máxima, guardias seguidas, festivos — AisloQ aplica las reglas y te avisa antes de cualquier incumplimiento.</div></div>
+        </div>
+        <figure class="captura captura-vertical">
+          <img src="/img/app/03-alertas-convenio.webp" width="1072" height="1290" loading="lazy" decoding="async" alt="Panel de alertas de convenio y Estatuto de AisloQ: avisos de jornada anual máxima por profesional, cada uno con un botón para ir a la celda del cuadrante">
+          <figcaption>Cada alerta señala a la persona, la regla y la celda del cuadrante.</figcaption>
+        </figure>
       </div>
-      <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
-        <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Portal para empleados</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cada profesional accede desde su móvil a su horario actualizado, solicita cambios o vacaciones y recibe notificaciones al instante.</div></div>
+      <div class="feat-media feat-media-movil" style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px">
+        <div style="display:flex;gap:20px;align-items:flex-start">
+          <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Portal para empleados</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cada profesional accede desde su móvil a su horario actualizado, solicita cambios o vacaciones y recibe notificaciones al instante.</div></div>
+        </div>
+        <div>
+          <div class="movil"><div class="movil-pantalla"><img src="/img/app/05-portal-empleada.webp" width="780" height="2072" loading="lazy" decoding="async" alt="Portal de la profesional en el móvil: menú de cuadrante, días, solicitudes y perfil, accesos a ofertas, AisloQ Connections y formación, y su calendario de turnos de diciembre"></div></div>
+          <p class="movil-pie">El cuadrante del mes, en el móvil de cada profesional.</p>
+        </div>
       </div>
       <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
         <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Preferencias del empleado, tenidas en cuenta de verdad</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cada profesional ordena desde su portal sus ubicaciones y turnos preferidos. AisloQ los tiene en cuenta —junto a experiencia y formación— al generar el cuadrante y al proponer candidatos para cubrir un hueco. Cuidar a quien te cuida reduce el desgaste, y con él, las bajas que provoca.</div></div>
       </div>
-      <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
-        <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg></div>
-        <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Cobertura urgente en minutos</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Ante una baja de última hora, AisloQ identifica al candidato más adecuado y lo notifica automáticamente. Si nadie interno puede cubrirlo, se abre a la red de Connections.</div></div>
+      <div class="feat-media" style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px">
+        <div style="display:flex;gap:20px;align-items:flex-start">
+          <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Cobertura urgente en minutos</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Ante una baja de última hora, AisloQ identifica al candidato más adecuado y lo notifica automáticamente. Si nadie interno puede cubrirlo, se abre a la red de Connections.</div></div>
+        </div>
+        <figure class="captura captura-vertical">
+          <img src="/img/app/04-sustitutos.webp" width="1208" height="1420" loading="lazy" decoding="async" alt="Panel «¿Quién puede cubrir este hueco?» de AisloQ: turno de tarde en Planta B con una candidata propuesta y el motivo, y las opciones de publicarlo como horas extra o en AisloQ Connections">
+          <figcaption>Para cada hueco, quién puede cubrirlo y por qué, con horas extra y la red externa como alternativas.</figcaption>
+        </figure>
       </div>
       <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
         <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M4 20V10M11 20V4M18 20v-7"/><path d="M2 20h20"/></svg></div>
