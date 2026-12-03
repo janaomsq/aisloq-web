@@ -188,7 +188,12 @@ footer{background:var(--ciruela);padding:40px 24px}
 }
 
 /* Preguntas frecuentes */
-.faq-lista{max-width:760px;margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start;margin-top:40px}
+.faq-lista{display:flex;flex-direction:column;gap:12px}
+.faq-tarjeta{position:sticky;top:96px;background:var(--arena-suave);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:32px 28px}
+.faq-tarjeta-titulo{font-size:20px;font-weight:600;color:var(--ciruela);line-height:1.3;margin-bottom:10px}
+.faq-tarjeta p{font-size:15px;color:var(--texto-mid);line-height:1.7;margin-bottom:24px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:32px}.faq-tarjeta{position:static}}
 .faq-item{background:var(--fondo);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg)}
 .faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-size:16px;font-weight:600;color:var(--ciruela);border-radius:var(--radio-lg)}
 .faq-item summary::-webkit-details-marker{display:none}
@@ -837,39 +842,46 @@ footer{background:var(--ciruela);padding:40px 24px}
 <section style="background:var(--blanco);padding:96px 24px" id="preguntas-frecuentes">
   <div class="inner">
     <h2 class="title">Preguntas frecuentes</h2>
-    <div class="faq-lista">
-      <details class="faq-item">
-        <summary>¿Cuánto cuesta el piloto?</summary>
-        <p>Nada. El piloto es gratuito, empieza en enero de 2027 y no tiene compromiso de permanencia. Después, AisloQ funciona con una suscripción mensual que ya incluye AisloQ Connections, sin coste extra.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Tenemos que configurar nuestro convenio?</summary>
-        <p>No. El equipo de AisloQ introduce vuestro convenio colectivo y vosotros solo lo validáis. Desde ese momento, el programa avisa antes de que un cuadrante incumpla descansos, jornada máxima, guardias seguidas o festivos.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo pasamos nuestra plantilla a AisloQ?</summary>
-        <p>Importando el archivo que exporta vuestro programa de RR. HH.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo se tienen en cuenta las preferencias de turno?</summary>
-        <p>Cada profesional tiene el turno que marca su contrato. Si su contrato le permite rotar entre turnos, elige desde su portal el que prefiere, y AisloQ lo tiene en cuenta al hacer el cuadrante.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿AisloQ decide solo quién cubre una baja?</summary>
-        <p>No. AisloQ propone quién puede cubrir cada hueco y explica por qué: disponibilidad, horas, experiencia en la unidad o convenio. La decisión siempre es de la supervisora.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué es AisloQ Connections?</summary>
-        <p>Una red de profesionales sanitarios para cubrir guardias que no se pueden cubrir con personal propio. Para la profesional es gratis. El centro la contrata directamente con un contrato temporal y le paga el precio que él mismo fija.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Dónde se guardan los datos?</summary>
-        <p>El cuadrante, la plantilla y los documentos se guardan en servidores de la Unión Europea, en Fráncfort (Alemania). Con cada centro firmamos un contrato de encargo de tratamiento conforme al RGPD.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Las profesionales tienen que instalar algo?</summary>
-        <p>Pueden descargar la app de AisloQ en el App Store o en Google Play, o entrar al portal desde el navegador del móvil.</p>
-      </details>
+    <div class="faq-grid">
+      <div class="faq-lista">
+        <details class="faq-item">
+          <summary>¿Cuánto cuesta el piloto?</summary>
+          <p>Nada. El piloto es gratuito, empieza en enero de 2027 y no tiene compromiso de permanencia. Después, AisloQ funciona con una suscripción mensual que ya incluye AisloQ Connections, sin coste extra.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Tenemos que configurar nuestro convenio?</summary>
+          <p>No. El equipo de AisloQ introduce vuestro convenio colectivo y vosotros solo lo validáis. Desde ese momento, el programa avisa antes de que un cuadrante incumpla descansos, jornada máxima, guardias seguidas o festivos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo pasamos nuestra plantilla a AisloQ?</summary>
+          <p>Importando el archivo que exporta vuestro programa de RR. HH.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo se tienen en cuenta las preferencias de turno?</summary>
+          <p>Cada profesional tiene el turno que marca su contrato. Si su contrato le permite rotar entre turnos, elige desde su portal el que prefiere, y AisloQ lo tiene en cuenta al hacer el cuadrante.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿AisloQ decide solo quién cubre una baja?</summary>
+          <p>No. AisloQ propone quién puede cubrir cada hueco y explica por qué: disponibilidad, horas, experiencia en la unidad o convenio. La decisión siempre es de la supervisora.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué es AisloQ Connections?</summary>
+          <p>Una red de profesionales sanitarios para cubrir guardias que no se pueden cubrir con personal propio. Para la profesional es gratis. El centro la contrata directamente con un contrato temporal y le paga el precio que él mismo fija.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde se guardan los datos?</summary>
+          <p>El cuadrante, la plantilla y los documentos se guardan en servidores de la Unión Europea, en Fráncfort (Alemania). Con cada centro firmamos un contrato de encargo de tratamiento conforme al RGPD.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Las profesionales tienen que instalar algo?</summary>
+          <p>Pueden descargar la app de AisloQ en el App Store o en Google Play, o entrar al portal desde el navegador del móvil.</p>
+        </details>
+      </div>
+      <aside class="faq-tarjeta">
+        <h3 class="faq-tarjeta-titulo">¿Tienes otra duda?</h3>
+        <p>Cuéntanosla y te respondemos en menos de 24 horas.</p>
+        <a href="#contacto" class="btn-p">Escríbenos</a>
+      </aside>
     </div>
   </div>
 </section>
