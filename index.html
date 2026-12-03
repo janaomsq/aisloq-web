@@ -121,6 +121,11 @@ footer{background:var(--ciruela);padding:40px 24px}
   .pain-grid,.steps,.feat-grid,.compat-grid,.compat-summary,.form-row,.hero-mini-grid{grid-template-columns:1fr!important}
   .conn-chips,.compat-icons{grid-template-columns:repeat(2,1fr)!important}
   .feat-wide{grid-column:span 1!important}
+  .footer-inner{flex-direction:column;text-align:center;gap:20px}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+/* Hasta 1199 px los enlaces no caben en la barra: menú desplegable */
+@media(max-width:1199px){
   .nav-burger{display:flex}
   .nav-links{
     display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;
@@ -128,11 +133,9 @@ footer{background:var(--ciruela);padding:40px 24px}
     max-height:0;overflow:hidden;transition:max-height .25s ease;
     border-top:1px solid rgba(255,255,255,0.1);
   }
-  .nav-links.is-open{max-height:480px}
+  .nav-links.is-open{max-height:560px;overflow-y:auto}
   .nav-links a{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.08);white-space:normal}
   .nav-links a.btn-nav{margin:14px 24px;text-align:center;border-bottom:none}
-  .footer-inner{flex-direction:column;text-align:center;gap:20px}
-  .footer-links{justify-content:center;flex-wrap:wrap}
 }
 @media(max-width:600px){section{padding:64px 20px}.hero{padding:90px 20px 60px}}
 
@@ -184,6 +187,17 @@ footer{background:var(--ciruela);padding:40px 24px}
   .captura-scroll img{width:900px;max-width:none;border:0;border-radius:0;box-shadow:none}
 }
 
+/* Preguntas frecuentes */
+.faq-lista{max-width:760px;margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--fondo);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-size:16px;font-weight:600;color:var(--ciruela);border-radius:var(--radio-lg)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex-shrink:0;font-size:22px;font-weight:400;line-height:1;color:var(--arena)}
+.faq-item[open] summary::after{content:"−"}
+.faq-item summary:focus-visible{outline:2px solid var(--ciruela);outline-offset:2px}
+.faq-item p{padding:0 24px 22px;font-size:15px;color:var(--texto-mid);line-height:1.7}
+@media(max-width:600px){.faq-item summary{padding:18px 20px;font-size:15px}.faq-item p{padding:0 20px 20px}}
+
 /* Selector de perfil */
 #perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
 #perfil-selector.hidden{display:none}
@@ -200,6 +214,78 @@ footer{background:var(--ciruela);padding:40px 24px}
   #perfil-selector .selector-inner{margin-top:0}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta el piloto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nada. El piloto es gratuito, empieza en enero de 2027 y no tiene compromiso de permanencia. Después, AisloQ funciona con una suscripción mensual que ya incluye AisloQ Connections, sin coste extra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tenemos que configurar nuestro convenio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. El equipo de AisloQ introduce vuestro convenio colectivo y vosotros solo lo validáis. Desde ese momento, el programa avisa antes de que un cuadrante incumpla descansos, jornada máxima, guardias seguidas o festivos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo pasamos nuestra plantilla a AisloQ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Importando el archivo que exporta vuestro programa de RR. HH."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se tienen en cuenta las preferencias de turno?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada profesional tiene el turno que marca su contrato. Si su contrato le permite rotar entre turnos, elige desde su portal el que prefiere, y AisloQ lo tiene en cuenta al hacer el cuadrante."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿AisloQ decide solo quién cubre una baja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. AisloQ propone quién puede cubrir cada hueco y explica por qué: disponibilidad, horas, experiencia en la unidad o convenio. La decisión siempre es de la supervisora."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es AisloQ Connections?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una red de profesionales sanitarios para cubrir guardias que no se pueden cubrir con personal propio. Para la profesional es gratis. El centro la contrata directamente con un contrato temporal y le paga el precio que él mismo fija."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde se guardan los datos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El cuadrante, la plantilla y los documentos se guardan en servidores de la Unión Europea, en Fráncfort (Alemania). Con cada centro firmamos un contrato de encargo de tratamiento conforme al RGPD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las profesionales tienen que instalar algo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pueden descargar la app de AisloQ en el App Store o en Google Play, o entrar al portal desde el navegador del móvil."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -259,6 +345,7 @@ footer{background:var(--ciruela);padding:40px 24px}
         <a href="#funcionalidades">Funcionalidades</a>
         <a href="#connections">Connections</a>
         <a href="#profesionales">Profesionales</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
         <a href="#contacto">Contacto</a>
         <a href="#contacto" class="btn-nav">Solicitar reunión</a>
       </div>
@@ -308,14 +395,14 @@ footer{background:var(--ciruela);padding:40px 24px}
             <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:11px 14px;border:1px solid rgba(74,25,66,0.08)">
               <div style="display:flex;align-items:center;gap:10px">
                 <div style="width:8px;height:8px;border-radius:50%;background:#D4956A;flex-shrink:0"></div>
-                <div><div style="font-size:13px;font-weight:500;color:#1F1F1F">Hueco de última hora cubierto</div><div style="font-size:11px;color:#6B7A8D">Candidato notificado automáticamente</div></div>
+                <div><div style="font-size:13px;font-weight:500;color:#1F1F1F">Hueco de última hora cubierto</div><div style="font-size:11px;color:#6B7A8D">Candidata confirmada por la supervisora</div></div>
               </div>
               <div style="font-size:11px;font-weight:600;color:#D4956A;background:rgba(212,149,106,0.15);padding:4px 10px;border-radius:20px;white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.15em"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> Auto</div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:11px 14px;border:1px solid rgba(74,25,66,0.08)">
               <div style="display:flex;align-items:center;gap:10px">
                 <div style="width:8px;height:8px;border-radius:50%;background:#7A3070;flex-shrink:0"></div>
-                <div><div style="font-size:13px;font-weight:500;color:#1F1F1F">Guardia cubierta vía Connections</div><div style="font-size:11px;color:#6B7A8D">Profesional externo verificado asignado</div></div>
+                <div><div style="font-size:13px;font-weight:500;color:#1F1F1F">Guardia cubierta vía Connections</div><div style="font-size:11px;color:#6B7A8D">Profesional externo verificado, confirmado por el centro</div></div>
               </div>
               <div style="font-size:11px;font-weight:600;color:#7A3070;background:rgba(122,48,112,0.1);padding:4px 10px;border-radius:20px;white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.15em"><path d="M9 15l6-6"/><path d="M13 5.5l1.5-1.5a3.5 3.5 0 0 1 5 5L18 10.5"/><path d="M11 18.5L9.5 20a3.5 3.5 0 0 1-5-5L6 13.5"/></svg> Connections</div>
             </div>
@@ -479,7 +566,7 @@ footer{background:var(--ciruela);padding:40px 24px}
           </div>
           <div style="display:flex;gap:16px;align-items:flex-start">
             <div style="width:44px;height:44px;background:var(--arena-suave);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.15em"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
-            <div><div style="font-size:15px;font-weight:600;color:var(--ciruela);margin-bottom:4px">Sugerencias inteligentes de cobertura</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cuando hay una baja urgente, AisloQ sugiere automáticamente al candidato más adecuado según contrato, disponibilidad y formación y experiencia.</div></div>
+            <div><div style="font-size:15px;font-weight:600;color:var(--ciruela);margin-bottom:4px">Sugerencias inteligentes de cobertura</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cuando hay una baja urgente, AisloQ propone al candidato más adecuado según contrato, disponibilidad y formación y experiencia.</div></div>
           </div>
           <div style="display:flex;gap:16px;align-items:flex-start">
             <div style="width:44px;height:44px;background:var(--arena-suave);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.15em"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
@@ -554,12 +641,12 @@ footer{background:var(--ciruela);padding:40px 24px}
       </div>
       <div style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px;display:flex;gap:20px;align-items:flex-start">
         <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Preferencias del empleado, tenidas en cuenta de verdad</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cada profesional ordena desde su portal sus ubicaciones y turnos preferidos. AisloQ los tiene en cuenta —junto a experiencia y formación— al generar el cuadrante y al proponer candidatos para cubrir un hueco. Cuidar a quien te cuida reduce el desgaste, y con él, las bajas que provoca.</div></div>
+        <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Preferencias del empleado, tenidas en cuenta de verdad</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Cada profesional ordena desde su portal sus ubicaciones preferidas y, si su contrato le permite rotar entre turnos, también elige el turno que prefiere. AisloQ los tiene en cuenta —junto a experiencia y formación— al generar el cuadrante y al proponer candidatos para cubrir un hueco. Cuidar a quien te cuida reduce el desgaste, y con él, las bajas que provoca.</div></div>
       </div>
       <div class="feat-media" style="background:var(--blanco);border:1px solid rgba(74,25,66,0.08);border-radius:var(--radio-lg);padding:26px 28px">
         <div style="display:flex;gap:20px;align-items:flex-start">
           <div style="width:42px;height:42px;flex-shrink:0;background:rgba(212,149,106,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ciruela)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg></div>
-          <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Cobertura urgente en minutos</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Ante una baja de última hora, AisloQ identifica al candidato más adecuado y lo notifica automáticamente. Si nadie interno puede cubrirlo, se abre a la red de Connections.</div></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--ciruela);margin-bottom:6px">Cobertura urgente en minutos</div><div style="font-size:14px;color:var(--texto-mid);line-height:1.6">Ante una baja de última hora, AisloQ te propone quién puede cubrirla y por qué. Tú confirmas y se le avisa al momento. Si nadie interno puede cubrirla, se abre a la red de Connections.</div></div>
         </div>
         <figure class="captura captura-vertical">
           <img src="/img/app/04-sustitutos.webp" width="1208" height="1420" loading="lazy" decoding="async" alt="Panel «¿Quién puede cubrir este hueco?» de AisloQ: turno de tarde en Planta B con una candidata propuesta y el motivo, y las opciones de publicarlo como horas extra o en AisloQ Connections">
@@ -742,6 +829,47 @@ footer{background:var(--ciruela);padding:40px 24px}
         </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES — blanco -->
+<section style="background:var(--blanco);padding:96px 24px" id="preguntas-frecuentes">
+  <div class="inner">
+    <h2 class="title">Preguntas frecuentes</h2>
+    <div class="faq-lista">
+      <details class="faq-item">
+        <summary>¿Cuánto cuesta el piloto?</summary>
+        <p>Nada. El piloto es gratuito, empieza en enero de 2027 y no tiene compromiso de permanencia. Después, AisloQ funciona con una suscripción mensual que ya incluye AisloQ Connections, sin coste extra.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Tenemos que configurar nuestro convenio?</summary>
+        <p>No. El equipo de AisloQ introduce vuestro convenio colectivo y vosotros solo lo validáis. Desde ese momento, el programa avisa antes de que un cuadrante incumpla descansos, jornada máxima, guardias seguidas o festivos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo pasamos nuestra plantilla a AisloQ?</summary>
+        <p>Importando el archivo que exporta vuestro programa de RR. HH.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo se tienen en cuenta las preferencias de turno?</summary>
+        <p>Cada profesional tiene el turno que marca su contrato. Si su contrato le permite rotar entre turnos, elige desde su portal el que prefiere, y AisloQ lo tiene en cuenta al hacer el cuadrante.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿AisloQ decide solo quién cubre una baja?</summary>
+        <p>No. AisloQ propone quién puede cubrir cada hueco y explica por qué: disponibilidad, horas, experiencia en la unidad o convenio. La decisión siempre es de la supervisora.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué es AisloQ Connections?</summary>
+        <p>Una red de profesionales sanitarios para cubrir guardias que no se pueden cubrir con personal propio. Para la profesional es gratis. El centro la contrata directamente con un contrato temporal y le paga el precio que él mismo fija.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Dónde se guardan los datos?</summary>
+        <p>El cuadrante, la plantilla y los documentos se guardan en servidores de la Unión Europea, en Fráncfort (Alemania). Con cada centro firmamos un contrato de encargo de tratamiento conforme al RGPD.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Las profesionales tienen que instalar algo?</summary>
+        <p>Pueden descargar la app de AisloQ en el App Store o en Google Play, o entrar al portal desde el navegador del móvil.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -1006,7 +1134,7 @@ footer{background:var(--ciruela);padding:40px 24px}
     a.addEventListener('click', closeMenu);
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 900) closeMenu();
+    if (window.innerWidth > 1199) closeMenu();
   });
 })();
 
