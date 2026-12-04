@@ -31,6 +31,12 @@ try {
 </script>
 <title>Programa de cuadrantes de enfermería con convenio | AisloQ</title>
 <meta name="description" content="Haz el cuadrante de turnos de enfermería en minutos, con tu convenio integrado y sin Excel ni WhatsApp. Piloto gratuito de 3 meses para los primeros centros.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#4A1942">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://aisloq.com/programa-cuadrantes-enfermeria">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisloq.com/programa-cuadrantes-enfermeria">
@@ -136,22 +142,6 @@ footer{background:var(--ciruela);padding:40px 24px}
   .footer-links{justify-content:center;flex-wrap:wrap}
 }
 @media(max-width:600px){section{padding:64px 20px}.hero{padding:90px 20px 60px}}
-
-/* Selector de perfil */
-#perfil-selector{position:fixed;inset:0;z-index:200;background:var(--ciruela);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
-#perfil-selector.hidden{display:none}
-.selector-inner{max-width:640px;width:100%;text-align:center;margin:auto}
-.selector-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
-.selector-card{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px 24px;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
-.selector-card:hover{background:rgba(255,255,255,0.14);border-color:var(--arena);transform:translateY(-2px)}
-.selector-card-icon{font-size:36px;margin-bottom:16px;color:var(--arena)}
-.selector-card-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
-.selector-card-sub{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
-@media(max-width:520px){.selector-cards{grid-template-columns:1fr}}
-@media(max-width:600px){
-  #perfil-selector{padding-top:76px;align-items:flex-start}
-  #perfil-selector .selector-inner{margin-top:0}
-}
 .page-copy p{font-size:16px;color:var(--texto-mid);line-height:1.7;margin:0 0 16px;max-width:740px}
 .page-copy ul,.page-copy ol{margin:0 0 16px 1.25em;max-width:740px;color:var(--texto-mid);font-size:16px;line-height:1.7}
 .page-copy li{margin-bottom:8px}
@@ -166,6 +156,99 @@ footer{background:var(--ciruela);padding:40px 24px}
 .captura-vertical{max-width:480px}
 @media(max-width:900px){.captura-vertical{max-width:none}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AisloQ",
+          "item": "https://aisloq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Programa de cuadrantes de enfermería",
+          "item": "https://aisloq.com/programa-cuadrantes-enfermeria"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es un programa de cuadrantes de turnos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una herramienta que organiza automáticamente quién trabaja en cada turno, respetando los descansos, la jornada y las condiciones de cada contrato, y tú lo revisas antes de publicarlo. Sustituye al Excel y a la coordinación por mensajes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tenemos que configurar el convenio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lo introducimos y vuestro equipo solo revisa y confirma los parámetros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tenemos que meter la plantilla a mano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Importáis el archivo que ya exportáis de vuestro programa de recursos humanos, con las características del contrato de cada profesional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay que instalar algo en el centro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AisloQ funciona desde el navegador, y los profesionales tienen también la app para iOS y Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si nadie del equipo puede cubrir una baja?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La supervisora puede recurrir a horas extra o abrir el turno a la red AisloQ Connections, donde lo cubre un profesional externo verificado, sin agencias y sin coste adicional para el centro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sustituye a nuestro programa de nómina?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AisloQ da un control de horas orientativo para la supervisión, pero la nómina sigue en vuestro programa de recursos humanos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve para atención primaria?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. AisloQ está pensado para cualquier centro sanitario al que el volumen de personal le complique la planificación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde están los datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alojados en Europa, conforme al RGPD."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav>
@@ -477,36 +560,18 @@ footer{background:var(--ciruela);padding:40px 24px}
     if (window.innerWidth > 900) closeMenu();
   });
 })();
-
-// Selector de perfil
-function elegirPerfil(perfil) {
-  document.getElementById('perfil-selector').classList.add('hidden');
-  sessionStorage.setItem('aisloq-perfil', perfil);
-  mostrarVista(perfil);
-}
-function mostrarVista(perfil) {
-  var centro = document.getElementById('pagina-centro');
-  var profesional = document.getElementById('pagina-profesional');
-  if (perfil === 'profesional') {
-    centro.style.display = 'none';
-    profesional.style.display = 'block';
-  } else {
-    centro.style.display = 'block';
-    profesional.style.display = 'none';
-  }
-  window.scrollTo(0, 0);
-}
-function volverAlSelector() {
-  document.getElementById('perfil-selector').classList.remove('hidden');
-}
-// Restaurar la vista elegida en esta sesión
-(function() {
-  var perfil = sessionStorage.getItem('aisloq-perfil');
-  if (perfil) {
-    document.getElementById('perfil-selector').classList.add('hidden');
-    mostrarVista(perfil);
-  }
-})();
+</script>
+<script>
+// Medición en GA4 (solo se envía si la persona ha aceptado las cookies)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a || typeof gtag !== 'function') return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('connections/onboarding') !== -1) gtag('event', 'sign_up', { method: 'connections_web' });
+  else if (h.indexOf('apps.apple.com') !== -1) gtag('event', 'clic_tienda_app', { tienda: 'app_store' });
+  else if (h.indexOf('play.google.com') !== -1) gtag('event', 'clic_tienda_app', { tienda: 'google_play' });
+  else if (h.indexOf('#contacto') !== -1) gtag('event', 'clic_solicitar_reunion', { ubicacion: 'landing' });
+});
 </script>
 </body>
 </html>
