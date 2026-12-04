@@ -13,6 +13,11 @@
       "permanent": true
     },
     {
+      "source": "/index_v19",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
